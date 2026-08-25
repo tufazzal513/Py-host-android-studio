@@ -1,0 +1,6 @@
+{
+  "name": "PyMobile IDE",
+  "description": "A production-ready native Android Python IDE with Jetpack Compose, embedded Python runtime, native code editor, Git integration, terminal, process manager, and background services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">PyMobile IDE</string>
+    <string name="notification_channel_name">Python Process Runner</string>
+    <string name="notification_channel_desc">Active notifications for running Python processes, web servers, and bots.</string>
+    <string name="stop_action">Stop</string>
+    <string name="restart_action">Restart</string>
+    <string name="open_app_action">Open IDE</string>
+</resources>
