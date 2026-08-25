@@ -32,13 +32,13 @@ export default function App() {
   const [logs, setLogs] = useState<TerminalLog[]>([
     {
       id: 'init_1',
-      text: '🐍 PyMobile IDE Native Android Runtime Engine Ready [Chaquopy 3.11]',
+      text: '🐍 PY LOCALHOST Native Android Runtime Engine Ready [Chaquopy 3.11]',
       type: 'system',
       timestamp: Date.now() - 5000
     },
     {
       id: 'init_2',
-      text: '📦 Storage Manager initialized at /data/user/0/com.pymobile.ide/files',
+      text: '📦 Storage Manager initialized at /data/user/0/com.localhost.py/files',
       type: 'system',
       timestamp: Date.now() - 4000
     }
@@ -56,7 +56,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'PyMobileIDE_AndroidStudio_Project.zip';
+    a.download = 'PY LOCALHOSTIDE_AndroidStudio_Project.zip';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -76,7 +76,7 @@ export default function App() {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="font-bold text-base tracking-tight text-white">PyMobile IDE</h1>
+                <h1 className="font-bold text-base tracking-tight text-white">PY LOCALHOST</h1>
                 <span className="text-[10px] px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded font-mono font-medium">
                   Native Android Project
                 </span>
@@ -166,7 +166,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="bg-[#181818] border-t border-[#2D2D30] py-3 px-4 text-center text-xs text-neutral-500 font-mono">
-        PyMobile IDE • Ready to clone into Android Studio & build with GitHub Actions CI
+        PY LOCALHOST • Ready to clone into Android Studio & build with GitHub Actions CI
       </footer>
     </div>
   );

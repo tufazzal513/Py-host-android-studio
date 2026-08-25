@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: Build & Test PyMobile IDE APK
+    name: Build & Test PY LOCALHOST APK
     runs-on: ubuntu-latest
 
     steps:
@@ -35,6 +35,6 @@ jobs:
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PyMobile-IDE-debug-apk
+          name: PyLocalhost-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14

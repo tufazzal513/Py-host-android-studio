@@ -1,7 +1,7 @@
-# PyMobile IDE 🐍📱
-**A Real, Native Android Python Development Environment & Background Runner**
+# PY LOCALHOST 🐍📱
+**A Real, Native Android Python Development Environment & Localhost Server Runner**
 
-PyMobile IDE is a complete, production-oriented Native Android application built with **Kotlin**, **Jetpack Compose**, and an embedded **Python 3.11/3.12/3.13 Runtime architecture**.
+PY LOCALHOST (Package: `com.localhost.py`) is a complete, production-oriented Native Android application built with **Kotlin**, **Jetpack Compose**, and an embedded **Python 3.11/3.12/3.13 Runtime architecture**.
 
 ---
 
@@ -25,7 +25,7 @@ This repository is ready to clone and run in Android Studio:
 ### 1. Clone into Android Studio
 1. Open **Android Studio** (Ladybug / Hedgehog / Iguana / Koala / Meerkat).
 2. Choose **File → New → Project from Version Control...** (or **Get from VCS** on the Welcome screen).
-3. Paste the repository URL: `https://github.com/your-username/PyMobileIDE.git`
+3. Paste your repository URL: `https://github.com/your-username/py-localhost.git`
 4. Click **Clone**.
 
 ### 2. Gradle Sync & Build
@@ -53,15 +53,15 @@ The resulting APK will be generated at:
 ## 🏗️ Project Architecture
 
 ```
-PyMobileIDE/
+py-localhost/
 ├── app/
-│   ├── build.gradle.kts           # AGP + Kotlin + Compose + Chaquopy plugin configuration
+│   ├── build.gradle.kts           # AGP + Kotlin + Compose + Chaquopy plugin configuration (com.localhost.py)
 │   ├── proguard-rules.pro         # Proguard/R8 rules for JGit and Python runtime
 │   └── src/
 │       ├── main/
 │       │   ├── AndroidManifest.xml # Permissions (Foreground Service, Network, Notifications)
-│       │   ├── java/com/pymobile/ide/
-│       │   │   ├── PyMobileApplication.kt
+│       │   ├── java/com/localhost/py/
+│       │   │   ├── PyLocalhostApplication.kt
 │       │   │   ├── MainActivity.kt
 │       │   │   ├── theme/           # Compose Material3 Theme, Colors & Typography
 │       │   │   ├── domain/model/    # Project, FileItem, ProcessState, GitStatus data classes

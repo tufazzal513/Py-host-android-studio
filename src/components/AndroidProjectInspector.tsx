@@ -43,7 +43,7 @@ export const AndroidProjectInspector: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'PyMobileIDE_AndroidStudio_Project.zip';
+      a.download = 'PY LOCALHOSTIDE_AndroidStudio_Project.zip';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

@@ -76,7 +76,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
   const handleStartProject = () => {
     if (!activeProject) return;
     
-    addLog(`⚡ [PyMobile Service] Initializing foreground service for ${activeProject.name}...`, 'system');
+    addLog(`⚡ [PY LOCALHOST Service] Initializing foreground service for ${activeProject.name}...`, 'system');
     addLog(`🚀 [Chaquopy Engine] Executing ${activeProject.entryPoint} (Python 3.11 ABI: arm64-v8a)...`, 'stdout');
     
     const port = activeProject.serverPort || 8000;
@@ -117,7 +117,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
 
   const handleStopProject = () => {
     if (!activeProject) return;
-    addLog(`⏹️ [PyMobile Service] Stopping process for ${activeProject.name}`, 'system');
+    addLog(`⏹️ [PY LOCALHOST Service] Stopping process for ${activeProject.name}`, 'system');
     setProjects(prev => prev.map(p => p.id === activeProject.id ? { ...p, status: 'STOPPED' } : p));
     setRunningMetrics(prev => {
       const copy = { ...prev };
@@ -152,7 +152,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
       addLog(`⬇️ Downloading requests-2.31.0-py3-none-any.whl (62 kB)`, 'pip');
       addLog(`⬇️ Downloading flask-3.0.2-py3-none-any.whl (101 kB)`, 'pip');
       setTimeout(() => {
-        addLog(`✅ Successfully installed dependencies into /data/user/0/com.pymobile.ide/files/packages`, 'pip');
+        addLog(`✅ Successfully installed dependencies into /data/user/0/com.localhost.py/files/packages`, 'pip');
         setPipInstalling(false);
       }, 1200);
     }, 800);
@@ -170,7 +170,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
     }
 
     if (trimmed === 'help') {
-      addLog(`PyMobile Terminal Commands:\n  python <code> : Run Python statement\n  pip list      : View packages\n  pip install <pkg> : Install dependency\n  ls / pwd      : File navigation\n  clear         : Clear console`, 'system');
+      addLog(`PY LOCALHOST Terminal Commands:\n  python <code> : Run Python statement\n  pip list      : View packages\n  pip install <pkg> : Install dependency\n  ls / pwd      : File navigation\n  clear         : Clear console`, 'system');
       return;
     }
 
@@ -181,7 +181,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
     }
 
     if (trimmed === 'pwd') {
-      addLog(`/data/user/0/com.pymobile.ide/files/projects/${activeProject?.id}`, 'stdout');
+      addLog(`/data/user/0/com.localhost.py/files/projects/${activeProject?.id}`, 'stdout');
       return;
     }
 
@@ -204,7 +204,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
     const newCommit = {
       message: gitCommitMsg.trim(),
       timestamp: Date.now(),
-      author: 'PyMobile Android User'
+      author: 'PY LOCALHOST Android User'
     };
     setProjects(prev => prev.map(p => {
       if (p.id === activeProject.id) {
@@ -223,8 +223,8 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
     const id = newProjectName.toLowerCase().replace(/[^a-z0-9_]/g, '_');
     let entry = 'main.py';
     let files: Record<string, string> = {
-      'main.py': '# PyMobile IDE - Custom Python Script\nprint("Hello from Android Native Python!")\n',
-      'README.md': `# ${newProjectName}\nCreated in PyMobile IDE.`
+      'main.py': '# PY LOCALHOST - Custom Python Script\nprint("Hello from Android Native Python!")\n',
+      'README.md': `# ${newProjectName}\nCreated in PY LOCALHOST.`
     };
 
     if (newTemplate === 'flask') {
@@ -248,7 +248,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
       entryPoint: entry,
       pythonVersion: 'Python 3.11',
       gitBranch: 'main',
-      gitCommits: [{ message: 'Initial project creation', timestamp: Date.now(), author: 'PyMobile Dev' }],
+      gitCommits: [{ message: 'Initial project creation', timestamp: Date.now(), author: 'PY LOCALHOST Dev' }],
       envVars: {},
       dependencies: Object.keys(files).includes('requirements.txt') ? ['flask'] : [],
       status: 'IDLE',
@@ -329,7 +329,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
                 <Code2 className="w-5 h-5 text-sky-400" />
               )}
               <span className="font-bold text-sm tracking-tight text-neutral-100">
-                {currentScreen === 'home' ? 'PyMobile Projects' : activeProject?.name || 'PyMobile IDE'}
+                {currentScreen === 'home' ? 'PY LOCALHOST Projects' : activeProject?.name || 'PY LOCALHOST'}
               </span>
             </div>
 
@@ -615,7 +615,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
               <div className="flex flex-col h-full bg-black font-mono text-[11px] p-2 text-neutral-300">
                 <div className="flex-1 overflow-y-auto space-y-1">
                   <div className="text-emerald-400 font-semibold mb-2">
-                    PyMobile IDE Native Terminal Shell [Android 14 Engine]
+                    PY LOCALHOST Native Terminal Shell [Android 14 Engine]
                   </div>
                   {logs.slice(-30).map(log => (
                     <div 
@@ -744,7 +744,7 @@ export const MobileSimulator: React.FC<MobileSimulatorProps> = ({
                     • Chaquopy Python 3.11 Runtime<br />
                     • Architecture: arm64-v8a, x86_64<br />
                     • Foreground Service Type: specialUse<br />
-                    • Storage: /data/user/0/com.pymobile.ide
+                    • Storage: /data/user/0/com.localhost.py
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.PyMobileIDE" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.PyLocalhost" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">#1E1E1E</item>
         <item name="android:navigationBarColor">#181818</item>
         <item name="android:windowBackground">#1E1E1E</item>

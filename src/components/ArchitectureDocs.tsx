@@ -7,7 +7,7 @@ export const ArchitectureDocs: React.FC = () => {
       <div>
         <h2 className="text-xl font-bold text-neutral-100 flex items-center space-x-2">
           <Zap className="w-6 h-6 text-amber-400" />
-          <span>PyMobile IDE Native Architecture & Android Blueprint</span>
+          <span>PY LOCALHOST Native Architecture & Android Blueprint</span>
         </h2>
         <p className="text-sm text-neutral-400 mt-1">
           Technical breakdown of embedded Chaquopy execution, process lifecycles, and Android OS constraints.
@@ -44,7 +44,7 @@ export const ArchitectureDocs: React.FC = () => {
             <span>Local & LAN Server Discovery</span>
           </div>
           <p className="text-neutral-400 leading-relaxed">
-            When Flask or FastAPI binds to <code className="text-sky-300">0.0.0.0:5000</code> or <code className="text-sky-300">8000</code>, PyMobile IDE scans network interfaces to provide immediate loopback (<code className="text-emerald-400">127.0.0.1</code>) and Wi-Fi LAN access links for testing on other local devices.
+            When Flask or FastAPI binds to <code className="text-sky-300">0.0.0.0:5000</code> or <code className="text-sky-300">8000</code>, PY LOCALHOST scans network interfaces to provide immediate loopback (<code className="text-emerald-400">127.0.0.1</code>) and Wi-Fi LAN access links for testing on other local devices.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export const ArchitectureDocs: React.FC = () => {
           <li>Open Android Studio → <b>File → New → Project from Version Control...</b></li>
           <li>Paste repository URL → Click <b>Clone</b>.</li>
           <li>Gradle sync automatically completes with Java 17 / AGP 8.8.</li>
-          <li>Click <b>Run (Shift + F10)</b> to launch PyMobile IDE on your device or emulator.</li>
+          <li>Click <b>Run (Shift + F10)</b> to launch PY LOCALHOST on your device or emulator.</li>
         </ol>
       </div>
     </div>

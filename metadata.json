@@ -1,6 +1,6 @@
 {
-  "name": "PyMobile IDE",
-  "description": "A production-ready native Android Python IDE with Jetpack Compose, embedded Python runtime, native code editor, Git integration, terminal, process manager, and background services.",
+  "name": "PY LOCALHOST",
+  "description": "PY LOCALHOST - A production-ready native Android Python IDE & local development environment with embedded Chaquopy Python runtime, background services, code editor, Git integration, terminal, and local web server support.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

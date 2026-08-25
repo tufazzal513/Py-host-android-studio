@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PyMobileIDE"
+rootProject.name = "PyLocalhost"
 include(":app")

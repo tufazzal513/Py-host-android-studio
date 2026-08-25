@@ -9,7 +9,7 @@ export const INITIAL_PROJECTS: WebPythonProject[] = [
     pythonVersion: 'Python 3.11',
     gitBranch: 'main',
     gitCommits: [
-      { message: 'Initial commit from PyMobile IDE template', timestamp: Date.now() - 3600000, author: 'PyMobile Dev' }
+      { message: 'Initial commit from PY LOCALHOST template', timestamp: Date.now() - 3600000, author: 'PY LOCALHOST Dev' }
     ],
     envVars: {
       FLASK_ENV: 'development',
@@ -19,7 +19,7 @@ export const INITIAL_PROJECTS: WebPythonProject[] = [
     serverPort: 5000,
     status: 'IDLE',
     files: {
-      'app.py': `# PyMobile IDE - Flask REST API Server on Android Native
+      'app.py': `# PY LOCALHOST - Flask REST API Server on Android Native
 from flask import Flask, jsonify, request
 import time
 
@@ -29,7 +29,7 @@ app = Flask(__name__)
 def home():
     return jsonify({
         "status": "online",
-        "service": "PyMobile IDE Native Android Backend",
+        "service": "PY LOCALHOST Native Android Backend",
         "python_engine": "Chaquopy 3.11",
         "timestamp": time.time(),
         "device": "Android Mobile Device"
@@ -54,7 +54,7 @@ if __name__ == "__main__":
 werkzeug>=3.0.0
 `,
       'README.md': `# FlaskRestServer
-A native mobile Flask REST server running inside PyMobile IDE with Chaquopy embedded runtime.
+A native mobile Flask REST server running inside PY LOCALHOST with Chaquopy embedded runtime.
 `
     }
   },
@@ -66,7 +66,7 @@ A native mobile Flask REST server running inside PyMobile IDE with Chaquopy embe
     pythonVersion: 'Python 3.11',
     gitBranch: 'main',
     gitCommits: [
-      { message: 'Setup long running telegram bot worker', timestamp: Date.now() - 7200000, author: 'PyMobile Dev' }
+      { message: 'Setup long running telegram bot worker', timestamp: Date.now() - 7200000, author: 'PY LOCALHOST Dev' }
     ],
     envVars: {
       TELEGRAM_BOT_TOKEN: '6129841289:AAGx71928_EXAMPLE_TOKEN'
@@ -74,7 +74,7 @@ A native mobile Flask REST server running inside PyMobile IDE with Chaquopy embe
     dependencies: ['requests>=2.31.0', 'python-dotenv>=1.0.0'],
     status: 'IDLE',
     files: {
-      'bot.py': `# PyMobile IDE - Telegram Background Polling Bot
+      'bot.py': `# PY LOCALHOST - Telegram Background Polling Bot
 import time
 import os
 
@@ -107,7 +107,7 @@ python-dotenv>=1.0.0
     pythonVersion: 'Python 3.12',
     gitBranch: 'main',
     gitCommits: [
-      { message: 'Initial FastAPI mobile setup', timestamp: Date.now() - 10000000, author: 'PyMobile Dev' }
+      { message: 'Initial FastAPI mobile setup', timestamp: Date.now() - 10000000, author: 'PY LOCALHOST Dev' }
     ],
     envVars: {
       PORT: '8000'
@@ -116,7 +116,7 @@ python-dotenv>=1.0.0
     serverPort: 8000,
     status: 'IDLE',
     files: {
-      'main.py': `# PyMobile IDE - FastAPI Web Application
+      'main.py': `# PY LOCALHOST - FastAPI Web Application
 import uvicorn
 from fastapi import FastAPI
 
@@ -127,7 +127,7 @@ def get_root():
     return {
         "status": "active",
         "framework": "FastAPI",
-        "host": "PyMobile Native Engine"
+        "host": "PY LOCALHOST Native Engine"
     }
 
 @app.get("/items/{item_id}")

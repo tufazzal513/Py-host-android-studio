@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.pymobile.ide"
+    namespace = "com.localhost.py"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pymobile.ide"
+        applicationId = "com.localhost.py"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

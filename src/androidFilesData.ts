@@ -32,7 +32,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PyMobileIDE"
+rootProject.name = "PyLocalhost"
 include(":app")`
   },
   {
@@ -112,11 +112,11 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 }
 
 android {
-    namespace = "com.pymobile.ide"
+    namespace = "com.localhost.py"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pymobile.ide"
+        applicationId = "com.localhost.py"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -203,11 +203,11 @@ dependencies {
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
-        android:name=".PyMobileApplication"
+        android:name=".PyLocalhostApplication"
         android:allowBackup="true"
         android:icon="@android:drawable/sym_def_app_icon"
         android:label="@string/app_name"
-        android:theme="@style/Theme.PyMobileIDE"
+        android:theme="@style/Theme.PyLocalhost"
         android:usesCleartextTraffic="true"
         tools:targetApi="35">
 
@@ -233,9 +233,9 @@ dependencies {
 </manifest>`
   },
   {
-    path: 'app/src/main/java/com/pymobile/ide/MainActivity.kt',
+    path: 'app/src/main/java/com/localhost/py/MainActivity.kt',
     category: 'kotlin',
-    content: `package com.pymobile.ide
+    content: `package com.localhost.py
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -249,18 +249,18 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.pymobile.ide.theme.IdeBackground
-import com.pymobile.ide.theme.PyMobileIDETheme
-import com.pymobile.ide.ui.navigation.Screen
-import com.pymobile.ide.ui.screens.*
+import com.localhost.py.theme.IdeBackground
+import com.localhost.py.theme.PyLocalhostTheme
+import com.localhost.py.ui.navigation.Screen
+import com.localhost.py.ui.screens.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val app = application as PyMobileApplication
+        val app = application as PyLocalhostApplication
 
         setContent {
-            PyMobileIDETheme {
+            PyLocalhostTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = IdeBackground) {
                     val navController = rememberNavController()
                     NavHost(navController = navController, startDestination = Screen.Home.route) {
@@ -278,9 +278,9 @@ class MainActivity : ComponentActivity() {
 }`
   },
   {
-    path: 'app/src/main/java/com/pymobile/ide/runtime/PythonRuntimeManager.kt',
+    path: 'app/src/main/java/com/localhost/py/runtime/PythonRuntimeManager.kt',
     category: 'kotlin',
-    content: `package com.pymobile.ide.runtime
+    content: `package com.localhost.py.runtime
 
 import android.content.Context
 import com.chaquo.python.Python
@@ -297,14 +297,14 @@ class PythonRuntimeManager(private val context: Context) {
 }`
   },
   {
-    path: 'app/src/main/java/com/pymobile/ide/runtime/ProcessManager.kt',
+    path: 'app/src/main/java/com/localhost/py/runtime/ProcessManager.kt',
     category: 'kotlin',
-    content: `package com.pymobile.ide.runtime
+    content: `package com.localhost.py.runtime
 
 import android.content.Context
 import android.content.Intent
-import com.pymobile.ide.domain.model.*
-import com.pymobile.ide.service.PythonExecutionService
+import com.localhost.py.domain.model.*
+import com.localhost.py.service.PythonExecutionService
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
@@ -324,9 +324,9 @@ object ProcessManager {
 }`
   },
   {
-    path: 'app/src/main/java/com/pymobile/ide/service/PythonExecutionService.kt',
+    path: 'app/src/main/java/com/localhost/py/service/PythonExecutionService.kt',
     category: 'kotlin',
-    content: `package com.pymobile.ide.service
+    content: `package com.localhost.py.service
 
 import android.app.Notification
 import android.app.Service
@@ -336,9 +336,9 @@ import androidx.core.app.NotificationCompat
 
 class PythonExecutionService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val notification = NotificationCompat.Builder(this, "pymobile_process_channel")
-            .setContentTitle("Python Process Active 🟢")
-            .setContentText("Running background script / web server")
+        val notification = NotificationCompat.Builder(this, "localhost_py_process_channel")
+            .setContentTitle("PY LOCALHOST Process Active 🟢")
+            .setContentText("Running background script / local web server")
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setOngoing(true)
             .build()
@@ -362,7 +362,7 @@ on:
 
 jobs:
   build:
-    name: Build & Test PyMobile IDE APK
+    name: Build & Test PY LOCALHOST APK
     runs-on: ubuntu-latest
 
     steps:
@@ -388,7 +388,7 @@ jobs:
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PyMobile-IDE-debug-apk
+          name: PyLocalhost-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14`
   }
